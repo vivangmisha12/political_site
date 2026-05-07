@@ -1,0 +1,143 @@
+:root {
+    --primary-red: #B71C1C;
+    --dark-red: #7F0000;
+    --light-red: #E57373;
+    --pure-white: #FFFFFF;
+    --accent-saffron: #F57C00;
+    --campaign-cream: #FFF8ED;
+    --ink-dark: #1F2A37;
+    --font-body: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-display: 'Merriweather', Georgia, 'Times New Roman', serif;
+    --font-devanagari: 'Noto Sans Devanagari', 'Mangal', sans-serif;
+}
+
+/* White Circular Logo Wrap */
+.logo-oval-wrap {
+  background: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+    width: var(--logo-wrap-size, 58px);
+    height: var(--logo-wrap-size, 58px);
+    border-radius: 50%;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    border: 1px solid #f0f0f0;
+  overflow: hidden;
+}
+
+.logo-oval-wrap img {
+  object-fit: contain;
+    max-width: 72%;
+    max-height: 72%;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    background: linear-gradient(180deg, #ffffff 0%, #fffaf3 100%);
+    overflow-x: hidden;
+    color: var(--ink-dark);
+    letter-spacing: 0.1px;
+}
+
+section, header, footer {
+    /* Scroll snap removed - only applied to home page */
+}
+
+/* Home Page Scroll Snap - Only on Home */
+.home-scroll-snap {
+    scroll-snap-type: y mandatory;
+}
+
+.home-scroll-snap section,
+.home-scroll-snap header,
+.home-scroll-snap footer {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.section-title,
+.hero-title,
+.message-title,
+.cta-title {
+    font-family: var(--font-display);
+    letter-spacing: -0.2px;
+}
+
+button,
+.btn-join,
+.btn-view-more,
+.btn-view-all,
+.btn-login,
+.btn-read-more,
+.btn-white,
+.btn-outline,
+.btn-volunteer,
+.btn-member,
+.btn-donate {
+    font-family: var(--font-body);
+    letter-spacing: 0.5px;
+    text-decoration: none;
+}
+
+.english-name {
+    font-family: var(--font-devanagari);
+}
+
+.App {
+    background-color: #660000; /* Match with new Deep Red */
+    min-height: 100vh;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.nav-wrapper {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 2000;
+    transition: transform 0.4s ease-in-out;
+}
+
+.nav-wrapper.active {
+    transform: translateY(0);
+}
+
+.nav-wrapper.hidden {
+    transform: translateY(-100%);
+}
+
+.container {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-label {
+    text-transform: uppercase;
+}
+
+/* Responsive Utilities */
+@media (max-width: 768px) {
+    .hide-on-mobile {
+        display: none !important;
+    }
+}
+
+@media (min-width: 769px) {
+    .show-only-mobile {
+        display: none !important;
+    }
+}

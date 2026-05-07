@@ -1,0 +1,72 @@
+.ticker-container {
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.ticker-strip {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    position: relative;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+.orange-strip {
+    background-color: var(--primary-red, #B71C1C);
+    color: white;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navy-strip {
+    background-color: #f8f8f8;
+    color: var(--primary-red, #B71C1C);
+    border-bottom: 1px solid #ddd;
+}
+
+.marquee-content {
+    display: inline-block;
+    padding-left: 100%;
+}
+
+.marquee-content span {
+    display: inline-block;
+}
+
+/* Right to Left Animation */
+.right-to-left {
+    animation: marquee-rtl 30s linear infinite;
+}
+
+@keyframes marquee-rtl {
+    0% {
+        transform: translate(0, 0);
+    }
+    100% {
+        transform: translate(-50%, 0);
+    }
+}
+
+/* Left to Right Animation */
+.left-to-right {
+    animation: marquee-ltr 30s linear infinite;
+}
+
+@keyframes marquee-ltr {
+    0% {
+        transform: translate(-50%, 0);
+    }
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+/* Reset for marquee animation to loop seamlessly */
+.marquee-content {
+    padding-left: 0;
+    display: flex;
+}

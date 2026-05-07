@@ -1,0 +1,411 @@
+:root {
+    --primary-red: #b71c1c;
+    --dark-red: #7f0000;
+    --gold: #ffd700;
+    --nav-height: 70px;
+    --utility-height: 34px;
+}
+
+.header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+/* Hidden state for scroll effect */
+.nav-wrapper.hidden {
+    transform: translateY(-100%);
+}
+
+.nav-wrapper.active {
+    transform: translateY(0);
+}
+
+/* 1. Utility Bar */
+.utility-bar {
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(8px);
+    color: white;
+    height: var(--utility-height);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.utility-container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; /* Change from flex-end to space-between */
+    align-items: center;
+    padding: 0 40px;
+}
+
+.utility-socials {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icon.fb { background-color: #3b5998; }
+.social-icon.tw { background-color: #1da1f2; }
+.social-icon.yt { background-color: #ff0000; }
+.social-icon.ig { background-color: #e4405f; }
+
+.social-icon:hover {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+.utility-links {
+    display: flex;
+    align-items: center;
+}
+
+.utility-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 15px;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.utility-item:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+.utility-item:hover {
+    color: var(--gold);
+}
+
+/* 2. Main Navbar */
+.main-navbar {
+    background: rgba(183, 28, 28, 0.98);
+    backdrop-filter: blur(10px);
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0 0 40px; /* Removed right padding */
+}
+
+/* Logo Area */
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.logo-oval-wrap {
+    background: white;
+    padding: 8px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.hindi-name {
+    font-size: 22px;
+    color: white;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+
+.english-name {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 2px;
+}
+
+/* Nav Menu */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    margin-left: auto;
+    margin-right: 40px;
+}
+
+.nav-menu li a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    position: relative;
+    padding: 10px 0;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.nav-menu li a:hover {
+    color: var(--gold);
+}
+
+/* Dropdown */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-label {
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 10px 0;
+    transition: 0.3s ease;
+}
+
+.dropdown-label:hover {
+    color: var(--gold);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: -20px;
+    background: #fffcf0;
+    min-width: 200px;
+    padding: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    list-style: none;
+    z-index: 10;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 35px;
+    width: 12px;
+    height: 12px;
+    background: #fffcf0;
+    transform: rotate(45deg);
+}
+
+.dropdown-menu li {
+    width: 100%;
+}
+
+.dropdown-menu li a {
+    color: #222 !important;
+    padding: 12px 25px;
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.dropdown-menu li a:hover {
+    background: rgba(183, 28, 28, 0.05);
+    color: var(--primary-red) !important;
+    padding-left: 30px;
+}
+
+.dropdown-menu li a::after {
+    display: none;
+}
+
+/* Nav Actions */
+.nav-actions {
+    display: flex;
+    align-items: stretch; /* Make children fill height */
+    height: var(--nav-height);
+    gap: 0; /* Remove gap so button touches edge */
+}
+
+.btn-join {
+    background: white;
+    color: var(--primary-red);
+    padding: 0 40px;
+    border-radius: 0; /* Rectangular */
+    font-weight: 900;
+    text-decoration: none;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+    border: none;
+    height: 100%;
+}
+
+.btn-join:hover {
+    transform: scale(1.05);
+    background: var(--gold);
+    color: #333;
+}
+
+.menu-toggle {
+    display: none;
+    cursor: pointer;
+}
+
+/* Responsive Overhaul */
+@media (max-width: 1200px) {
+    .nav-menu { gap: 15px; margin: 0 20px; }
+    .nav-container { padding: 0 20px; }
+    .hindi-name { font-size: 18px; }
+}
+
+@media (max-width: 1024px) {
+    .utility-bar { display: none; }
+    
+    .menu-toggle {
+        display: flex;
+        width: 45px;
+        height: 45px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: var(--primary-red);
+        flex-direction: column;
+        justify-content: center;
+        margin: 0;
+        transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        z-index: 1000;
+        padding: 40px;
+        overflow-y: auto;
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-menu li {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .nav-menu li a {
+        font-size: 24px;
+        display: block;
+    }
+
+    .dropdown {
+        width: 100%;
+    }
+
+    .dropdown-label {
+        font-size: 24px;
+        justify-content: center;
+    }
+
+    .dropdown-menu {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: 100%;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        background: rgba(0, 0, 0, 0.1);
+        box-shadow: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: 0.4s ease;
+        padding: 0;
+    }
+
+    .dropdown:hover .dropdown-menu {
+        max-height: 1000px;
+        margin-top: 15px;
+        padding: 10px 0;
+    }
+
+    .dropdown-menu li a {
+        color: white !important;
+        font-size: 18px;
+        text-align: center;
+    }
+
+    .dropdown-menu::before { display: none; }
+
+    .show-only-mobile { display: block !important; }
+    .hide-on-mobile { display: none !important; }
+}
+
+@media (max-width: 480px) {
+    .nav-container { padding: 0 15px; }
+    .hindi-name { font-size: 15px; }
+    .english-name { font-size: 10px; }
+    .logo-oval-wrap { padding: 6px; }
+    .logo-oval-wrap img { height: 35px !important; }
+}

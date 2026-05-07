@@ -1,0 +1,303 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #666;
+    z-index: 1001;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+.modal-close:hover {
+    color: #333;
+}
+
+.modal-header {
+    background: #fff9ef;
+    padding: 30px 30px 20px;
+    text-align: center;
+    border-bottom: 2px solid #f5e6d3;
+}
+
+.bjp-logo {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.bjp-logo img {
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+}
+
+.modal-header h2 {
+    font-size: 24px;
+    font-weight: 900;
+    color: #b71c1c;
+    margin: 0;
+    font-family: 'Merriweather', Georgia, serif;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.phone-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.phone-section h3 {
+    font-size: 16px;
+    color: #333;
+    margin: 0 0 15px 0;
+    font-weight: 600;
+}
+
+.missed-call-number {
+    background: linear-gradient(135deg, #b71c1c 0%, #d84315 100%);
+    color: white;
+    padding: 18px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.divider-or {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+    color: #999;
+    font-weight: 600;
+}
+
+.divider-or::before,
+.divider-or::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+}
+
+.divider-or span {
+    padding: 0 15px;
+    color: #b71c1c;
+    font-weight: 800;
+}
+
+.phone-input-section,
+.otp-input-section {
+    margin-bottom: 20px;
+}
+
+.phone-input-section label,
+.otp-input-section label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.required {
+    color: #b71c1c;
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 0;
+}
+
+.country-code {
+    padding: 12px 16px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-right: none;
+    border-radius: 6px 0 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: not-allowed;
+    color: #333;
+}
+
+.phone-input-section input,
+.otp-input-section input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.phone-input-section input:focus,
+.otp-input-section input:focus {
+    outline: none;
+    border-color: #b71c1c;
+    box-shadow: 0 0 0 3px rgba(183, 28, 28, 0.1);
+}
+
+.phone-input-section input:disabled {
+    background: #f9f9f9;
+    color: #999;
+}
+
+.otp-hint {
+    font-size: 12px;
+    color: #999;
+    margin-top: 6px;
+}
+
+.checkbox-section {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    align-items: flex-start;
+}
+
+.checkbox-section input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    cursor: pointer;
+    accent-color: #b71c1c;
+    flex-shrink: 0;
+}
+
+.checkbox-section label {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.btn-send-otp,
+.btn-verify-otp,
+.btn-resend {
+    width: 100%;
+    padding: 14px;
+    background: #ff7a00;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.btn-send-otp:hover:not(:disabled),
+.btn-verify-otp:hover {
+    background: #e68900;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 122, 0, 0.3);
+}
+
+.btn-send-otp:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-resend {
+    background: white;
+    color: #ff7a00;
+    border: 2px solid #ff7a00;
+    margin-top: 10px;
+}
+
+.btn-resend:hover {
+    background: #fff9f0;
+}
+
+@media (max-width: 600px) {
+    .modal-content {
+        max-width: 95%;
+        border-radius: 8px;
+    }
+
+    .modal-header {
+        padding: 20px 20px 15px;
+    }
+
+    .modal-header h2 {
+        font-size: 20px;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .missed-call-number {
+        font-size: 20px;
+    }
+
+    .bjp-logo {
+        width: 70px;
+        height: 70px;
+    }
+}

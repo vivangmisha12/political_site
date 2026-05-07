@@ -1,0 +1,99 @@
+/* Press Releases - Tabular Layout */
+@import './PartyHistory.css';
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.press-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    color: #444;
+}
+
+.press-table th {
+    background: #f8f9fa;
+    padding: 15px;
+    text-align: left;
+    font-weight: 700;
+    color: #333;
+    border-bottom: 2px solid #eee;
+}
+
+.press-table td {
+    padding: 20px 15px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+}
+
+.press-table tr:hover {
+    background: #fcfcfc;
+}
+
+.no-col {
+    width: 50px;
+    color: #888;
+}
+
+.title-col {
+    line-height: 1.6;
+}
+
+.release-link-text {
+    color: #4CAF50; /* Green text as per screenshot */
+    text-decoration: none;
+    font-size: 15px;
+    display: block;
+    margin-bottom: 8px;
+    transition: color 0.2s;
+}
+
+.release-link-text:hover {
+    color: #388E3C;
+    text-decoration: underline;
+}
+
+.release-meta {
+    font-size: 13px;
+    color: #555;
+    margin-top: 4px;
+}
+
+.release-meta strong {
+    color: #2E7D32; /* Bold green for labels */
+}
+
+.date-col {
+    width: 120px;
+    white-space: nowrap;
+}
+
+.download-col {
+    width: 120px;
+}
+
+.center {
+    text-align: center !important;
+}
+
+.download-icon-btn {
+    color: #3F51B5; /* Blue icon as per screenshot */
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.download-icon-btn:hover {
+    transform: scale(1.2);
+    color: #303F9F;
+}
+
+@media (max-width: 992px) {
+    .press-table {
+        min-width: 600px;
+    }
+}

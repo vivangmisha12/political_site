@@ -1,0 +1,393 @@
+.party-history-page {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    padding-top: 0; /* Removed double padding */
+}
+
+/* Header & Breadcrumb */
+.history-header {
+    background: white;
+    padding: 30px 60px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 40px;
+}
+
+.history-header h1 {
+    font-size: 32px;
+    font-weight: 900;
+    color: #333;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.breadcrumb {
+    font-size: 14px;
+    color: #888;
+    margin-top: 5px;
+}
+
+.breadcrumb a {
+    color: var(--primary-red);
+    text-decoration: none;
+}
+
+.breadcrumb span {
+    margin: 0 5px;
+}
+
+/* Main Layout Grid */
+.history-layout {
+    max-width: 1200px; /* Reduced from 1400px */
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 320px; /* Narrower sidebar */
+    gap: 30px; /* Reduced from 40px */
+    padding: 0 20px 60px;
+}
+
+/* Carousel Section */
+.history-main {
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.nav-btn {
+    background: var(--primary-red);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: var(--dark-red);
+    transform: scale(1.1);
+}
+
+.milestone-year {
+    font-size: 64px;
+    font-weight: 900;
+    margin: 0;
+    color: #1a1a1a;
+    line-height: 1;
+}
+
+.milestone-subtitle {
+    font-size: 16px;
+    color: #555;
+    margin: 10px 0 30px;
+    font-weight: 500;
+}
+
+.milestone-carousel-wrapper {
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden; /* Hide anything outside the peek area */
+    padding: 0 10%; /* Creates the space for side photos to 'peek' in */
+}
+
+.milestone-slider-track {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+.milestone-slide {
+    flex: 0 0 100%; /* Each slide takes full width of the viewable area */
+    padding: 0 10px;
+    transition: all 0.6s ease;
+    opacity: 0.3;
+    transform: scale(0.85);
+    filter: blur(2px);
+}
+
+.milestone-slide.active {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+}
+
+.milestone-slide img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.milestone-description {
+    margin-top: 20px;
+    color: #444;
+    line-height: 1.8;
+    font-size: 18px;
+    max-width: 85%;
+}
+
+/* Sidebar Widgets Styles */
+.fb-mock-widget {
+    background: #f0f2f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.fb-profile-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.mini-avatar-large {
+    width: 45px;
+    height: 45px;
+    background: white; /* Changed from blue */
+    border: 1px solid #ddd;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px; /* Added padding to fit logo */
+}
+
+.fb-header-info {
+    padding: 15px;
+    background: white;
+    border-bottom: 1px solid #eee;
+}
+
+.fb-header-info h4 {
+    margin: 0;
+    font-size: 15px;
+    color: #1c1e21;
+    font-weight: 600;
+}
+
+.fb-header-info p {
+    margin: 0;
+    font-size: 12px;
+    color: #65676b;
+}
+
+.fb-btn {
+    background: #f0f2f5;
+    color: #1c1e21;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #ddd;
+    width: 100%;
+}
+
+.fb-mock-feed {
+    max-height: 250px; /* Reduced from 300px */
+    overflow-y: auto;
+    padding: 10px;
+    background: #f0f2f5;
+}
+
+.fb-mock-post {
+    background: white;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.post-header {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.mini-avatar {
+    width: 32px;
+    height: 32px;
+    background: white;
+    border: 1px solid #ddd;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px; /* Reduced padding for larger logo */
+}
+
+.mini-avatar img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+}
+
+.post-header h5 {
+    margin: 0;
+    font-size: 13px;
+}
+
+.post-header span {
+    font-size: 11px;
+    color: #65676b;
+}
+
+.fb-mock-post p {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.fb-mock-post img {
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.post-actions {
+    display: flex;
+    gap: 15px;
+    border-top: 1px solid #eee;
+    padding-top: 8px;
+    color: #65676b;
+    font-size: 12px;
+}
+
+.post-actions span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.twitter-container {
+    padding: 15px;
+    background: #f8f9fa;
+    border: 1px solid #eee;
+    border-radius: 4px;
+}
+
+.tweets-by {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* Sidebar */
+.history-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.sidebar-widget {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.widget-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #444;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-red);
+    display: inline-block;
+}
+
+.fb-placeholder {
+    background: #f0f2f5;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 4px;
+}
+
+.fb-header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.fb-logo {
+    width: 45px;
+    height: 45px;
+    background: var(--primary-red);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    font-weight: 900;
+}
+
+.fb-info h4 {
+    margin: 0;
+    font-size: 15px;
+    color: #1c1e21;
+}
+
+.fb-info p {
+    margin: 0;
+    font-size: 12px;
+    color: #65676b;
+}
+
+.fb-post {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+}
+
+.fb-post img {
+    width: 100%;
+    border-radius: 2px;
+}
+
+.more-link {
+    display: block;
+    margin-top: 15px;
+    color: var(--primary-red);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .history-layout {
+        grid-template-columns: 1fr;
+    }
+    .history-header {
+        padding: 20px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .milestone-year {
+        font-size: 48px;
+    }
+}

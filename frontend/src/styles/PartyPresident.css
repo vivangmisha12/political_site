@@ -1,0 +1,141 @@
+/* Reuse base styles from PartyHistory */
+@import './PartyHistory.css';
+
+.president-top-section {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.president-image {
+    flex: 0 0 320px;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.president-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.president-bio {
+    flex: 1;
+}
+
+.bio-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+.president-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.president-socials a {
+    color: #1877F2; /* FB Blue for first icon */
+    transition: transform 0.3s ease;
+}
+
+.president-socials a:last-child {
+    color: #1DA1F2; /* Twitter Blue for second icon */
+}
+
+.president-socials a:hover {
+    transform: translateY(-3px);
+}
+
+/* Accordion Styles */
+.president-accordion {
+    margin-top: 20px;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #ddd;
+    background: #fff;
+    margin-bottom: 5px;
+}
+
+.accordion-header {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 700;
+    color: #555;
+    background: #fdfdfd;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.accordion-header:hover {
+    background: #f0f0f0;
+}
+
+.accordion-item.open .accordion-header {
+    background: #f8f8f8;
+    color: #B71C1C;
+    border-left: 4px solid #B71C1C;
+}
+
+.chevron {
+    transition: transform 0.3s ease;
+}
+
+.accordion-item.open .chevron {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    background: #fff;
+}
+
+.accordion-item.open .accordion-content {
+    max-height: 500px;
+}
+
+.content-inner {
+    padding: 20px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #666;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 30px;
+}
+
+.detail-item {
+    font-size: 14px;
+}
+
+.detail-item strong {
+    color: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .president-top-section {
+        flex-direction: column;
+    }
+    
+    .president-image {
+        width: 100%;
+        flex: 0 0 auto;
+    }
+    
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
