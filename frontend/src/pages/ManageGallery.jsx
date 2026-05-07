@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Trash2, Search, Filter, X, Upload } from 'lucide-react';
-import axios from 'axios';
+import api from '../api/api';
 
 const ManageGallery = () => {
     const [images, setImages] = useState([]);
@@ -21,7 +21,7 @@ const ManageGallery = () => {
     const fetchPhotos = async () => {
         setLoading(true);
         try {
-            const response = await axios.get('http://localhost:5000/api/gallery');
+            const response = await api.get('/api/gallery');
             setImages(response.data);
         } catch (error) {
             console.error('Error fetching photos:', error);
@@ -49,7 +49,7 @@ const ManageGallery = () => {
         formData.append('category', category);
 
         try {
-            await axios.post('http://localhost:5000/api/gallery/upload', formData, {
+            await api.post('/api/gallery/upload', formData, {
                 headers: { 'Content-Type': 'multipart/form-data' }
             });
             setShowModal(false);
@@ -74,7 +74,7 @@ const ManageGallery = () => {
     const handleDelete = async (id) => {
         if (!window.confirm('Are you sure you want to delete this photo?')) return;
         try {
-            await axios.delete(`http://localhost:5000/api/gallery/${id}`);
+            await api.delete(`/api/gallery/${id}`);
             fetchPhotos();
         } catch (error) {
             console.error('Delete failed:', error);

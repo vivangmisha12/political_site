@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Mail, Phone, MapPin, Calendar, Clock, CheckCircle, RefreshCcw, Trash2 } from 'lucide-react';
-import axios from 'axios';
+import api from '../api/api';
 
 const ManageRequests = () => {
     const [requests, setRequests] = useState([]);
@@ -12,7 +12,7 @@ const ManageRequests = () => {
 
     const fetchRequests = async () => {
         try {
-            const response = await axios.get('http://localhost:5000/api/join/all');
+            const response = await api.get('/api/join/all');
             setRequests(response.data);
         } catch (error) {
             console.error('Error fetching requests:', error);
@@ -23,7 +23,7 @@ const ManageRequests = () => {
 
     const handleStatusUpdate = async (id, status) => {
         try {
-            await axios.put(`http://localhost:5000/api/join/${id}/status`, { status });
+            await api.put(`/api/join/${id}/status`, { status });
             fetchRequests();
         } catch (error) {
             console.error('Error updating status:', error);

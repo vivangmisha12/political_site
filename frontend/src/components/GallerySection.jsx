@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/GallerySection.css';
-import axios from 'axios';
+import api from '../api/api';
 
 const GallerySection = () => {
     const [images, setImages] = useState([]);
@@ -19,7 +19,7 @@ const GallerySection = () => {
     useEffect(() => {
         const fetchRecentPhotos = async () => {
             try {
-                const response = await axios.get('http://localhost:5000/api/gallery');
+                const response = await api.get('/api/gallery');
                 if (response.data && Array.isArray(response.data) && response.data.length > 0) {
                     const dynamic = response.data.slice(0, 4).map((img, i) => ({
                         ...img,

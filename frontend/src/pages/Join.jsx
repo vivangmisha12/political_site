@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import '../styles/Join.css';
 import { User, Phone, Mail, MapPin, Send, CheckCircle, Heart, Users } from 'lucide-react';
-import axios from 'axios';
+import api from '../api/api';
 
 const Join = () => {
     const [searchParams] = useSearchParams();
@@ -50,10 +50,10 @@ const Join = () => {
         setLoading(true);
         try {
             const endpoint = joinType === 'donate' 
-                ? 'http://localhost:5000/api/donate/submit'
-                : 'http://localhost:5000/api/join/submit';
+                ? '/api/donate/submit'
+                : '/api/join/submit';
             
-            await axios.post(endpoint, { ...formData, joinType });
+            await api.post(endpoint, { ...formData, joinType });
             setSubmitted(true);
         } catch (error) {
             alert('Something went wrong. Please try again.');
