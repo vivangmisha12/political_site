@@ -1,6 +1,7 @@
 import React from 'react';
 import { Quote } from 'lucide-react';
 import '../styles/LeaderMessage.css';
+import OptimizedImage from './OptimizedImage';
 
 const LeaderMessage = () => {
     return (
@@ -11,7 +12,7 @@ const LeaderMessage = () => {
                     <div className="image-column">
                         <div className="image-card">
                             <div className="image-box">
-                                <img src="/src/assets/partleader.png" alt="Arvind Kumar" />
+                                <OptimizedImage src="/src/assets/partleader.png" alt="Arvind Kumar" />
                                 <div className="image-overlay-name">
                                     <h3>Binod Kumar</h3>
                                     <p>Rastriya Adhaksha, RJSP</p>

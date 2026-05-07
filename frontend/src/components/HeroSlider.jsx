@@ -3,6 +3,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import '../styles/HeroSlider.css';
+import OptimizedImage from './OptimizedImage';
 
 // Import images for Vite
 import slideImg1 from '../assets/image.png';
@@ -65,7 +66,7 @@ const HeroSlider = () => {
                                 {/* Right Side - Image */}
                                 <div className="hero-right-slider">
                                     <div className="slider-wrapper-rounded">
-                                        <img src={slide.image} alt={slide.title} />
+                                        <OptimizedImage src={slide.image} alt={slide.title} />
                                     </div>
                                 </div>
                             </div>
